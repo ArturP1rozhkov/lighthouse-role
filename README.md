@@ -1,38 +1,33 @@
-Role Name
-=========
+## lighthouse-role
 
-A brief description of the role goes here.
+This role installs and configures Lighthouse as a static web application served by Nginx.
+### Requirements
+- Ansible
+- Linux host
+- Package manager support for `nginx` and `unzip`
+- Root privileges for package installation and Nginx configuration
+### Role Variables
+All variables that can be overridden are stored in `defaults/main.yml`.
 
-Requirements
-------------
+| Name | Default Value | Description |
+|------|---------------|-------------|
+| lighthouse_url | https://github.com/VKCOM/lighthouse/archive/refs/heads/master.zip | URL of the Lighthouse archive. |
+| lighthouse_dir | /usr/share/nginx/html/lighthouse | Directory where Lighthouse files will be deployed. |
+| lighthouse_nginx_config | /etc/nginx/conf.d/lighthouse.conf | Path to the Nginx config file for Lighthouse. |
+### Dependencies
+No dependencies.
+### Example Playbook
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
-
-Role Variables
---------------
-
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
-
-Dependencies
-------------
-
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
-
-Example Playbook
-----------------
-
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
-
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
-
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+```yaml
+- name: Install Lighthouse
+  hosts: lighthouse
+  become: true
+  roles:
+    - role: /home/vboxuser/ansible/lighthouse-role
+```
+### Notes
+This role deploys Lighthouse as static files and serves them with Nginx.
+### License
+Not specified.
+### Author Information Role author:
+Artur P1rozhkov
